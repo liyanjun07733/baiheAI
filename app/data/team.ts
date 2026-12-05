@@ -29,13 +29,15 @@ export const team: TeamMember[] = [
       "负责泰国投资相关前期沟通、BOI 文件申请支持、工厂前期咨询，以及泰语/英语商务支持。",
     shortBio:
       "面向企业在泰国投资与工厂落地过程中的前期咨询、文件沟通与商务协作需求，提供实务支持。",
-    contacts: [
-      { label: "Tel", value: "+66 096 238 8093", href: "tel:+66962388093" },
-      { label: "Line / WhatsApp", value: "+66 096 238 8093" },
-      { label: "Email", value: "chenyouqing133@gmail.com", href: "mailto:chenyouqing133@gmail.com" },
-      { label: "WeChat", value: "Thai_Consultant" },
-      { label: "微信", value: "18121067063" },
-    ],
+    
+contacts: [
+  { label: "中国", value: "+86 13003137828", href: "tel:+8613003137828" },
+  { label: "泰国", value: "+66 964080781", href: "tel:+66964080781" },
+  { label: "微信", value: "13003137828" },
+  { label: "LINE", value: "964080781" },
+  { label: "邮箱", value: "liyanjun0773@126.com", href: "mailto:liyanjun0773@126.com" },
+],
+
     services: [
       "工厂前期投入咨询 & 产线布局优化",
       "越南 / 泰国产品本地化开发 & 工艺改良",
