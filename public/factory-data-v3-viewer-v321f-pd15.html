@@ -1,4 +1,4 @@
-<!-- BAIHEAI WEB V3.2.1 PD15 NON-DESTRUCTIVE ARCH UPGRADE -->
+<!-- BAIHEAI WEB V3.4 REVIEWED VIEWER UPDATE -->
 <!-- 2.6.02 FULL 2.5.36 CENTRAL BRIDGE -->
 <!-- 2.3.35-SERVER-IMAGE-WHITELIST-AND-FULL-PREVIEW -->
 <!-- 2.3.35b-PRODUCT-PHOTO-CENTER-CONTAIN-PREVIEW -->
@@ -10,7 +10,7 @@
 <!-- BAIHEAI FINISHED RECEIPT QC INDEPENDENCE R1.3f -->
 <!-- BAIHEAI FINISHED RECEIPT CONTROLLED EDIT R1.3g -->
 <html lang="zh-CN">
-<head>
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; frame-src 'self' blob:; object-src 'none'; form-action 'none'; base-uri 'none'">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BaiheAI Factory Data · Read Only</title>
 <!-- 2.3.17-PURCHASE-TEMPLATE-CUSTOM-BLOCKS -->
@@ -835,7 +835,7 @@ button.fr2520-qc-pending:hover{background:#ffe9b8;border-color:#d7a841;color:#7e
 </style>
 
 <!-- BAIHEAI-WEB-V3-CURRENT-A-MIRROR-20261008 -->
-</head>
+<style>.product-master-table2360{min-width:1080px!important}.product-master-table2360 col.c-exp{width:38px}.product-master-table2360 col.c-photo{width:76px}.product-master-table2360 col.c-code{width:125px}.product-master-table2360 col.c-product-size{width:160px}.product-master-table2360 col.c-product-weight{width:125px}.product-master-table2360 col.c-unit{width:64px}.product-master-table2360 col.c-action{width:230px}.product-master-table2360 .pm01-weight{text-align:right;font-variant-numeric:tabular-nums}.product-master-table2360 .pm01-size{font-variant-numeric:tabular-nums}.product-master-table2360 .product-main-row2327>td{padding-top:5px;padding-bottom:5px}.product-master-table2360 .product-thumb2333,.product-master-table2360 .product-photo-empty2333{width:58px;height:58px}</style></head>
 <body>
 <!-- BAIHEAI-FACTORY-ACCESS-GATE-2.6.10 BEGIN -->
 <style id="bhFactoryAccessGateStyle">body.bh-factory-access-closed>*:not(#bhFactoryClosed):not(script):not(style){display:none!important}#bhFactoryClosed{position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;background:#e7eef3;font-family:Arial,'Microsoft YaHei',sans-serif;padding:24px;box-sizing:border-box}#bhFactoryClosed .box{width:min(620px,92vw);background:#fff;border:1px solid #c8d5df;border-top:5px solid #123e65;border-radius:10px;box-shadow:0 12px 34px rgba(20,50,75,.16);padding:46px 36px;text-align:center;box-sizing:border-box}#bhFactoryClosed .mark{width:58px;height:58px;margin:0 auto 20px;border-radius:10px;background:linear-gradient(135deg,#123e65,#147aa5);color:#fff;display:grid;place-items:center;font-size:28px;font-weight:900}#bhFactoryClosed h1{margin:0;color:#163b59;font-size:28px}#bhFactoryClosed p{margin:16px auto 0;color:#607684;line-height:1.8;font-size:15px}#bhFactoryClosed .foot{margin-top:28px;padding-top:18px;border-top:1px solid #e2e9ee;color:#8a9aa6;font-size:12px}</style>
@@ -4081,12 +4081,36 @@ async function productDossierModal2360(code=''){
 productModal=productDossierModal2360;
 productPackingModal2327=productDossierModal2360;
 
+function pm01Size(pm){return String(pm?.productSize??'').trim()||'—'}
+function pm01Weight(pm){const v=Number(pm?.unitWeightKg);return Number.isFinite(v)&&v>0?String(v)+' KG/PCS':'—'}
+function pm01ReportMarkup(products,canSeePack){
+ const packMap=new Map((canSeePack?rows.packingMasters||[]:[]).map(x=>[String(x.productCode||''),x]));
+ const company=qr237Company();
+ return `<article class="pm01-report"><header><div class="pm01-company">${esc(company.en||company.cn||'')}</div><h1>产品资料一览表</h1><div>PRODUCT MASTER LIST</div></header><div class="pm01-meta"><span>产品数量 / Products: ${products.length}</span><span>${esc(today())}</span></div><table class="pm01-print-table"><colgroup><col style="width:13%"><col style="width:14%"><col style="width:35%"><col style="width:19%"><col style="width:13%"><col style="width:6%"></colgroup><thead><tr><th>照片<small>Photo</small></th><th>成品货号<small>Item No.</small></th><th>品名 / 描述<small>Description</small></th><th>产品尺寸<small>Product Size</small></th><th>单件重量<small>Unit Weight</small></th><th>单位<small>Unit</small></th></tr></thead><tbody>${products.map(p=>{const pm=packMap.get(String(p.code)),src=productPhotoSrc2333(p);return `<tr><td class="pm01-photo">${src?`<img src="${esc(src)}" alt="${esc(p.code)}">`:'<span class="pm01-no-photo">无照片<br>No photo</span>'}</td><td class="pm01-code">${esc(p.code)}</td><td>${esc(p.name||'—')}</td><td>${esc(pm01Size(pm))}</td><td>${esc(pm01Weight(pm))}</td><td>${esc(p.unit||'—')}</td></tr>`}).join('')}</tbody></table></article>`;
+}
+function pm01PrintCss(){return `@page{margin:9mm}.pm01-report{font-size:10px;line-height:1.28;color:#172b39}.pm01-report header{text-align:center;margin:0 0 3mm}.pm01-company{font-size:10px;font-weight:700}.pm01-report h1{font-size:19px;margin:2mm 0 1mm}.pm01-meta{display:flex;justify-content:space-between;margin:0 0 2mm;font-size:10px}.pm01-print-table{width:100%;table-layout:fixed;border-collapse:collapse}.pm01-print-table th,.pm01-print-table td{border:.6px solid #8796a1;padding:1.4mm 1.2mm;vertical-align:middle;overflow-wrap:anywhere}.pm01-print-table th{background:#e9eff3;text-align:center;font-weight:700}.pm01-print-table th small{display:block;font-size:8px;font-weight:400}.pm01-print-table td:nth-child(1),.pm01-print-table td:nth-child(2),.pm01-print-table td:nth-child(4),.pm01-print-table td:nth-child(5),.pm01-print-table td:nth-child(6){text-align:center}.pm01-print-table thead{display:table-header-group}.pm01-print-table tr{break-inside:avoid;page-break-inside:avoid}.pm01-print-table .pm01-photo img{display:block;width:100%;height:15mm;object-fit:contain;margin:auto}.pm01-code{font-weight:700}.pm01-no-photo{display:block;font-size:8px;color:#666}.compact-mode .pm01-print-table td{padding:1mm!important}.compact-mode .pm01-print-table .pm01-photo img{height:15mm}`}
+async function pm01Print(title,markup,opts,button){
+ if(button.disabled)return;button.disabled=true;
+ const frame=document.createElement('iframe');frame.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;border:0';
+ let timeout;try{
+ const loaded=new Promise((resolve,reject)=>{frame.onload=resolve;frame.onerror=()=>reject(Error('打印页面加载失败'));timeout=setTimeout(()=>reject(Error('照片或打印页面加载超时')),15000)});
+ frame.srcdoc=reportRenderHtml(title,markup,{...opts,screenPreview:false});document.body.appendChild(frame);await loaded;clearTimeout(timeout);
+ const imgs=[...frame.contentDocument.images];if(imgs.some(i=>!i.complete||!i.naturalWidth))throw Error('部分产品照片未能加载，请检查照片后重新打印。');
+ const win=frame.contentWindow;win.focus();win.print();setTimeout(()=>frame.remove(),3000);
+ }catch(e){frame.remove();showError(String(e?.message||e))}finally{clearTimeout(timeout);if(button.isConnected)button.disabled=false}
+}
+function pm01Preview(){
+ const products=productVisible2327();if(!products.length)return showError('没有可打印的产品');
+ const title='产品资料一览表 · Product Master',markup=pm01ReportMarkup(products,permission('packingMasters','view')),extraCss=pm01PrintCss();
+ openReportPreview({title,markup,orientation:'portrait',defaultScale:100,compact:true,extraCss});
+ const button=$('reportPrintFinal');if(button)button.onclick=()=>pm01Print(title,markup,{orientation:$('reportOrientation').value,scale:num($('reportScale').value),compact:$('reportCompact').checked,extraCss},button);
+}
 async function renderProductsDossier2360(q=''){
   const canSeePack=permission('packingMasters','view');await Promise.all([loadProducts(false),canSeePack?loadWs('packingMasters','',false):Promise.resolve({ok:false})]);const all=rows.products||[],packMap=new Map((rows.packingMasters||[]).map(x=>[String(x.productCode||''),x])),units=[...new Set(all.map(x=>String(x.unit||'')).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'zh-CN'));
-  const table=`<table class="product-master-table2327 product-master-table2360"><colgroup><col class="c-exp"><col class="c-photo"><col class="c-code"><col class="c-name"><col class="c-unit"><col class="c-action"></colgroup><thead><tr><th></th><th>照片<br><small>Photo</small></th><th>成品货号<br><small>Product Code</small></th><th>品名 / 描述<br><small>Product Name / Description</small></th><th>单位<br><small>Unit</small></th><th>操作<br><small>Action</small></th></tr></thead><tbody>${all.map(p=>{const pm=canSeePack?(packMap.get(String(p.code))||null):null,src=productPhotoSrc2333(p),search=`${p.code} ${p.name||''} ${p.unit||''} ${p.remark||''} ${pm?.productSize||''} ${pm?.remark||''} ${pm?.caution||''} ${pm?.packingPoints||''} ${pm?.unitWeightKg||''} ${pm?.cartonPackQty||''} ${pm?.cartonLengthCm||''} ${pm?.cartonWidthCm||''} ${pm?.cartonHeightCm||''}`;return `<tr class="product-main-row2327" data-product-code="${esc(p.code)}" data-search="${esc(search)}" data-unit="${esc(p.unit||'')}" data-packed="${pm?'1':'0'}"><td><button type="button" class="product-expand2327" data-product-expand2327="${esc(p.code)}" aria-label="展开产品档案">›</button></td><td class="product-photo-cell2333">${src?`<button type="button" class="product-thumb2333" data-product-photo-view2333="${esc(p.code)}" title="点击放大"><img src="${esc(src)}" alt="${esc(p.name||p.code)}"></button>`:'<div class="product-photo-empty2333">NO<br>PHOTO</div>'}</td><td class="code"><b>${esc(p.code)}</b></td><td><b>${esc(p.name||'')}</b></td><td>${esc(p.unit||'—')}</td><td><div class="actions">${(permission('products','edit')||(canSeePack&&(pm?permission('packingMasters','edit'):permission('packingMasters','create'))))?`<button class="mini blue" data-pd2360-edit="${esc(p.code)}">编辑资料</button>`:''}<button class="mini" data-pd2360-print="${esc(p.code)}">资料报告</button>${permission('products','delete')?`<button class="mini red" data-pd2327="${esc(p.code)}">删除</button>`:''}</div></td></tr><tr class="product-detail-row2327" data-product-detail2327="${esc(p.code)}" style="display:none"><td colspan="6">${pd2360DetailMarkup(p,pm,canSeePack)}</td></tr>`}).join('')}</tbody></table>`;
-  const extra=`<select id="productUnitFilter2327" class="filter-select"><option value="">全部单位 / All Units</option>${units.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('')}</select><button type="button" class="btn" id="productClearFilter2327">清除筛选</button><span id="productMasterSummary2327" class="product-master-summary2327"></span>`;
+  const table=`<table class="product-master-table2327 product-master-table2360"><colgroup><col class="c-exp"><col class="c-photo"><col class="c-code"><col class="c-name"><col class="c-product-size"><col class="c-product-weight"><col class="c-unit"><col class="c-action"></colgroup><thead><tr><th></th><th>照片<br><small>Photo</small></th><th>成品货号<br><small>Product Code</small></th><th>品名 / 描述<br><small>Product Name / Description</small></th><th>产品尺寸<br><small>Product Size</small></th><th>单件重量<br><small>Unit Weight</small></th><th>单位<br><small>Unit</small></th><th>操作<br><small>Action</small></th></tr></thead><tbody>${all.map(p=>{const pm=canSeePack?(packMap.get(String(p.code))||null):null,src=productPhotoSrc2333(p),search=`${p.code} ${p.name||''} ${p.unit||''} ${p.remark||''} ${pm?.productSize||''} ${pm?.remark||''} ${pm?.caution||''} ${pm?.packingPoints||''} ${pm?.unitWeightKg||''} ${pm?.cartonPackQty||''} ${pm?.cartonLengthCm||''} ${pm?.cartonWidthCm||''} ${pm?.cartonHeightCm||''}`;return `<tr class="product-main-row2327" data-product-code="${esc(p.code)}" data-search="${esc(search)}" data-unit="${esc(p.unit||'')}" data-packed="${pm?'1':'0'}"><td><button type="button" class="product-expand2327" data-product-expand2327="${esc(p.code)}" aria-label="展开产品档案">›</button></td><td class="product-photo-cell2333">${src?`<button type="button" class="product-thumb2333" data-product-photo-view2333="${esc(p.code)}" title="点击放大"><img src="${esc(src)}" alt="${esc(p.name||p.code)}"></button>`:'<div class="product-photo-empty2333">NO<br>PHOTO</div>'}</td><td class="code"><b>${esc(p.code)}</b></td><td><b>${esc(p.name||'')}</b></td><td class="pm01-size">${esc(pm01Size(pm))}</td><td class="pm01-weight">${esc(pm01Weight(pm))}</td><td>${esc(p.unit||'—')}</td><td><div class="actions">${(permission('products','edit')||(canSeePack&&(pm?permission('packingMasters','edit'):permission('packingMasters','create'))))?`<button class="mini blue" data-pd2360-edit="${esc(p.code)}">编辑资料</button>`:''}<button class="mini" data-pd2360-print="${esc(p.code)}">资料报告</button>${permission('products','delete')?`<button class="mini red" data-pd2327="${esc(p.code)}">删除</button>`:''}</div></td></tr><tr class="product-detail-row2327" data-product-detail2327="${esc(p.code)}" style="display:none"><td colspan="8">${pd2360DetailMarkup(p,pm,canSeePack)}</td></tr>`}).join('')}</tbody></table>`;
+  const extra=`<button type="button" class="btn" id="productClearFilter2327">清除筛选</button><span id="productMasterSummary2327" class="product-master-summary2327"></span>`;
   $('page').innerHTML=head(`${permission('products','create')?'<button class="btn primary" id="addProduct">＋ 新增成品资料</button>':''}<button class="btn" id="productExport2327">导出成品+包装 / Export</button>${(permission('products','create')||permission('products','edit'))?'<button class="btn" id="productImport2327">导入成品+包装 / Import</button><input id="productImportFile2327" type="file" accept=".csv,text/csv" style="display:none">':''}`)+listPanel(table,all.length,q,extra);
-  bindProductMaster2327();$('addProduct')&&($('addProduct').onclick=()=>productDossierModal2360());$('productExport2327').onclick=()=>productExport2327(productVisible2327());$('productImport2327')&&($('productImport2327').onclick=()=>$('productImportFile2327').click());$('productImportFile2327')&&($('productImportFile2327').onchange=async e=>{const f=e.target.files?.[0];e.target.value='';if(f)await productImportCsv2327(f)});document.querySelectorAll('[data-pd2360-edit]').forEach(b=>b.onclick=()=>productDossierModal2360(b.dataset.pd2360Edit));document.querySelectorAll('[data-pd2360-print]').forEach(b=>b.onclick=()=>productDossierPrint2360(b.dataset.pd2360Print));document.querySelectorAll('[data-pd2327]').forEach(b=>b.onclick=()=>deleteProductMerged2327(b.dataset.pd2327));document.querySelectorAll('[data-pd2360-clear-pack]').forEach(b=>b.onclick=()=>productPackingDelete2327(b.dataset.pd2360ClearPack));document.querySelectorAll('[data-product-photo-view2333]').forEach(b=>b.onclick=()=>{const p=all.find(x=>String(x.code)===String(b.dataset.productPhotoView2333)),src=productPhotoSrc2333(p);if(src)showModal(`产品照片 · ${p.code} ${p.name||''}`,`<img class="product-photo-view2333" src="${esc(src)}" alt="${esc(p.name||p.code)}">`,null,{wide:true,hideSave:true})});document.querySelectorAll('[data-pd2360-photo-view]').forEach(b=>b.onclick=()=>{const [code,idx]=String(b.dataset.pd2360PhotoView||'').split('|'),pm=packMap.get(String(code)),x=pd2360PackPhotos(pm)[Number(idx)];if(x?.data){showModal(`包装照片 · ${code}`,`<img class="product-photo-view2333" src="${esc(x.data)}" alt="Packing Photo">`,null,{hideSave:true});$('dialog').classList.add('product-photo-popup2360a')}});fitEnglishLabels($('page'))
+  bindProductMaster2327();if($('printPage'))$('printPage').onclick=()=>pm01Preview();$('addProduct')&&($('addProduct').onclick=()=>productDossierModal2360());$('productExport2327').onclick=()=>productExport2327(productVisible2327());$('productImport2327')&&($('productImport2327').onclick=()=>$('productImportFile2327').click());$('productImportFile2327')&&($('productImportFile2327').onchange=async e=>{const f=e.target.files?.[0];e.target.value='';if(f)await productImportCsv2327(f)});document.querySelectorAll('[data-pd2360-edit]').forEach(b=>b.onclick=()=>productDossierModal2360(b.dataset.pd2360Edit));document.querySelectorAll('[data-pd2360-print]').forEach(b=>b.onclick=()=>productDossierPrint2360(b.dataset.pd2360Print));document.querySelectorAll('[data-pd2327]').forEach(b=>b.onclick=()=>deleteProductMerged2327(b.dataset.pd2327));document.querySelectorAll('[data-pd2360-clear-pack]').forEach(b=>b.onclick=()=>productPackingDelete2327(b.dataset.pd2360ClearPack));document.querySelectorAll('[data-product-photo-view2333]').forEach(b=>b.onclick=()=>{const p=all.find(x=>String(x.code)===String(b.dataset.productPhotoView2333)),src=productPhotoSrc2333(p);if(src)showModal(`产品照片 · ${p.code} ${p.name||''}`,`<img class="product-photo-view2333" src="${esc(src)}" alt="${esc(p.name||p.code)}">`,null,{wide:true,hideSave:true})});document.querySelectorAll('[data-pd2360-photo-view]').forEach(b=>b.onclick=()=>{const [code,idx]=String(b.dataset.pd2360PhotoView||'').split('|'),pm=packMap.get(String(code)),x=pd2360PackPhotos(pm)[Number(idx)];if(x?.data){showModal(`包装照片 · ${code}`,`<img class="product-photo-view2333" src="${esc(x.data)}" alt="Packing Photo">`,null,{hideSave:true});$('dialog').classList.add('product-photo-popup2360a')}});fitEnglishLabels($('page'))
 }
 renderProducts=renderProductsDossier2360;
 /* ===== end 2.3.36 Finished Goods Dossier ===== */
@@ -17252,6 +17276,227 @@ const cartonR13uStyle=document.createElement('style');cartonR13uStyle.id='carton
 
 
 
+
+/* Purchase Delivery Summary R2: read-only bridge inside existing Central app scope. */
+window.baihePurchaseDeliveryBridgeR2 = {
+  load: async function(){
+    // Use precisely the same authenticated Central workspace reader as existing business pages.
+    const [pr, rr] = await Promise.all([
+      loadWs('purchaseOrders', '', true),
+      loadWs('materialReceipts', '', true)
+    ]);
+    if(!pr || !pr.ok)throw new Error('采购单读取失败：'+String(pr?.error||pr?.code||'中央服务器未返回采购单'));
+    if(!rr || !rr.ok)throw new Error('配件入库读取失败：'+String(rr?.error||rr?.code||'中央服务器未返回入库记录'));
+    if(!Array.isArray(rows.purchaseOrders)||!Array.isArray(rows.materialReceipts))throw new Error('服务器返回的数据格式不正确，已停止统计。');
+    const norm=x=>String(x??'').trim();
+    const qty=x=>{const v=Number(x);return Number.isFinite(v)?Math.max(0,v):0};
+    const isInternal=p=>!!p.internalStock||norm(p.sourceType).toUpperCase()==='INTERNAL'||(typeof purchaseIsInternalStockR13z==='function'&&purchaseIsInternalStockR13z(p.supplier));
+    const isCancelled=p=>!!p.reversed||['已撤销','已取消','作废','已作废'].includes(norm(p.status))||norm(p.internalStockStatus).toUpperCase()==='REVERSED'||(typeof purchaseIsReversedInternalR13z==='function'&&purchaseIsReversedInternalR13z(p));
+    const parts=[];
+    for(const p of rows.purchaseOrders){
+      if(isInternal(p)||isCancelled(p))continue;
+      for(const [i,x] of (Array.isArray(p.items)?p.items:[]).entries()){
+        parts.push({po:norm(p.purchaseNo),poId:norm(p.id),supplier:norm(p.supplier),order:norm(x.orderNo),sku:norm(x.materialCode||x.stockKey),stockKey:norm(x.stockKey||x.materialCode),name:norm(x.materialName),lineId:norm(x.lineId||x.purchaseLineId),ordered:qty(x.qty??x.purchaseQty),received:0,delivery:norm(x.deliveryDate||p.dueDate).slice(0,10),index:i});
+      }
+    }
+    let matched=0, unresolved=0, combined=0;
+    function assign(record, amount, useOriginalOrder){
+      const q=qty(amount);if(!q)return;
+      const lid=norm(record.purchaseLineId||record.lineId);
+      const pid=norm(record.purchaseId),pno=norm(record.purchaseNo),ord=norm(record.orderNo),sku=norm(record.materialCode),stock=norm(record.stockKey||record.materialCode);
+      let candidates=[];
+      // Strongest match: purchase detail identity; PO identity is checked if provided.
+      if(lid){candidates=parts.filter(x=>x.lineId&&x.lineId===lid&&(!pid||x.poId===pid)&&(!pno||x.po===pno));}
+      if(!candidates.length){
+        if(!pid&&!pno){unresolved++;return;}
+        candidates=parts.filter(x=>(pid?x.poId===pid:x.po===pno)&&(!pno||x.po===pno)&&(!pid||x.poId===pid)&&(
+          (sku&&x.sku===sku)||(stock&&x.stockKey===stock)||(stock&&x.sku===stock)||(sku&&x.stockKey===sku)
+        ));
+        if(ord){const exact=candidates.filter(x=>x.order===ord);if(exact.length)candidates=exact;else {unresolved++;return;}}
+      }
+      if(!candidates.length){unresolved++;return;}
+      if(candidates.length===1){candidates[0].received+=q;matched++;return;}
+      // Multiple indistinguishable historical rows: use deterministic line order without counting a receipt twice.
+      // The primary line ID/order association above handles normal exact matches.
+      candidates.sort((a,b)=>a.index-b.index);
+      let remaining=q;
+      for(const x of candidates){if(remaining<=0)break;const free=Math.max(0,x.ordered-x.received);const take=Math.min(free,remaining);x.received+=take;remaining-=take;}
+      if(remaining>0)candidates[candidates.length-1].received+=remaining;
+      matched++;
+    }
+    for(const r of rows.materialReceipts){
+      if(r.internalStock||norm(r.receiptMode).toUpperCase()==='INTERNAL_STOCK'||norm(r.internalStockStatus).toUpperCase()==='REVERSED'||['已撤销','已取消','作废','已作废'].includes(norm(r.status)))continue;
+      const purchaseAlloc=Array.isArray(r.purchaseAllocations)?r.purchaseAllocations:[];
+      if(purchaseAlloc.length){
+        // A combined common-part receipt is physically one record but allocates to several POs.
+        // Its actual receipt qty cannot be subtracted from every PO.
+        for(const a of purchaseAlloc){assign(a,a.qty);combined++;}
+        continue;
+      }
+      if(!r.purchaseId&&!r.purchaseNo&&!r.purchaseLineId)continue; // non-purchase receipts
+      assign(r,r.qty);
+    }
+    const items=parts.map(x=>({po:x.po,supplier:x.supplier,order:x.order,sku:x.sku,name:x.name,ordered:x.ordered,received:x.received,remaining:Math.max(0,x.ordered-x.received),delivery:x.delivery}));
+    return {items, matched, unresolved, combined, purchaseCount:rows.purchaseOrders.length, receiptCount:rows.materialReceipts.length};
+  },
+  exportCsv:(columns,items)=>csvDownload('采购交付汇总',columns,items)
+};
+/* R3 - Purchase delivery summary as an independent sibling of Placed POs.
+   Both entries are visible in Business Management; all business data remains read-only. */
+META.purchaseDeliverySummary=['采购交付汇总','按正式采购单和配件入库记录查询剩余未交数量'];
+META_EN.purchaseDeliverySummary='Purchase Delivery Summary';
+{
+  const group=SIDEBAR_FLOW_246.find(g=>(g.mods||[]).includes('purchaseOrders'));
+  if(group&&!group.mods.includes('purchaseDeliverySummary')){
+    const at=group.mods.indexOf('purchaseOrders');
+    group.mods.splice(at+1,0,'purchaseDeliverySummary');
+  }
+}
+const purchaseDeliveryR3PreviousRender=render;
+render=async function(m=module){
+  if(m==='purchaseDeliverySummary'){
+    if(!permission('purchaseOrders','view')){
+      $('page').innerHTML='<div class="global-error">没有查看采购单的权限。</div>';
+      return;
+    }
+    if(typeof window.baiheaiOpenOutstandingReport!=='function'){
+      $('page').innerHTML='<div class="global-error">采购交付汇总页面未加载，请检查客户端版本。</div>';
+      return;
+    }
+    return window.baiheaiOpenOutstandingReport();
+  }
+  return purchaseDeliveryR3PreviousRender(m);
+};
+/* End Purchase Delivery Summary R3 navigation. */
+/* BAIHEAI PO OUTSTANDING REPORT 2026-10-08: display-only; uses loaded purchase item snapshots. */
+(function(){
+ 'use strict';
+ const STYLE=`
+ #poOutstandingOverlay{display:flex;flex-direction:column;width:100%;height:calc(100vh - 126px);min-height:530px;box-sizing:border-box}
+ #poOutstandingBox{background:#fff;color:#133750;border:1px solid #cadbe5;border-radius:10px;width:100%;height:100%;display:flex;flex-direction:column;overflow:hidden;font-family:inherit}
+ #poOutstandingBox *{box-sizing:border-box}#poOutstandingBox .por-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #d9e5ec;gap:10px}#poOutstandingBox h2{margin:0;font-size:21px}#poOutstandingBox .por-actions{display:flex;gap:7px}
+ #poOutstandingBox button{padding:8px 12px;border:1px solid #bccfdd;background:#fff;border-radius:7px;color:#123a58;cursor:pointer;white-space:nowrap;font-size:13px}#poOutstandingBox button:hover{background:#eef5fa}
+ #poOutstandingBox .por-filters{padding:10px 14px 6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #e4edf3}#poOutstandingBox input,#poOutstandingBox select{border:1px solid #c5d5df;border-radius:7px;height:36px;padding:0 9px;background:white;color:#153a57;min-width:0;font-size:13px}#poOutstandingBox .por-keyword{flex:3 1 250px}#poOutstandingBox .por-filter{flex:1 1 115px;max-width:220px}#poOutstandingBox .por-stats{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:8px 15px;font-size:14px;border-bottom:1px solid #e4edf3}#poOutstandingBox .por-stats strong{font-size:19px}#poOutstandingBox .por-red{color:#dc2b30!important;font-weight:700}#poOutstandingBox .por-muted{color:#637b8d;font-size:12px;margin-left:auto}
+ #poOutstandingBox .por-table-scroll{overflow:auto;flex:1;min-height:0}#poOutstandingBox table{width:100%;border-collapse:collapse;font-size:13px}#poOutstandingBox th{position:sticky;top:0;background:#dae7ef;color:#123650;z-index:1;text-align:left;white-space:nowrap;padding:11px 9px;border-bottom:1px solid #bccfdc}#poOutstandingBox td{padding:9px;border-bottom:1px solid #e0e9ee;vertical-align:top}#poOutstandingBox tbody tr:nth-child(even){background:#f7fafc}#poOutstandingBox .por-num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}#poOutstandingBox .por-date{white-space:nowrap}#poOutstandingBox .por-foot{padding:6px 14px;font-size:12px;color:#697e8e;border-top:1px solid #e4edf3}
+ #poOutstandingBox .por-select-cell,#poOutstandingBox .por-select-th{text-align:center;width:40px;min-width:40px;padding-left:6px;padding-right:6px;vertical-align:middle}
+ #poOutstandingBox input[type="checkbox"]{appearance:auto;width:17px;height:17px;min-width:17px;margin:0;vertical-align:middle;accent-color:#2769b5;cursor:pointer;padding:0}
+ #poOutstandingBox tbody tr.por-selected{background:#e9f4ff!important}
+ #poOutstandingBox .por-scope{color:#20588b;background:#edf5ff;border-radius:6px;padding:3px 8px;font-weight:700;font-size:12px}
+ #poOutstandingBox .por-stats{gap:15px}#poOutstandingBox .por-stats .por-muted{margin-left:auto}
+ #poOutstandingBox .por-clear-picked{font-size:12px;padding:4px 8px;color:#20588b;border-color:#b7d1e4}
+ #poOutstandingBox .por-select-hint{font-size:11px;color:#6b7f91}
+
+ @media(max-width:1000px){#poOutstandingBox .por-keyword{flex-basis:100%}#poOutstandingBox .por-filter{flex:1 1 120px}#poOutstandingBox table{min-width:1030px}}
+ `;
+ const H=['采购单号','供应商','来源订单号','货号','品名','下单','已交','未交','交期'];
+ const $=id=>document.getElementById(id);
+ const n=x=>{const v=Number(x);return Number.isFinite(v)?Math.max(0,v):0};
+ const str=x=>String(x??'').trim();
+ const esc=x=>str(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const fmt=x=>n(x).toLocaleString('en-US',{maximumFractionDigits:3});
+ const supplierKey=x=>str(x).toLocaleLowerCase();
+ let data=[],visible=[];
+ const selected=new Set();
+ const uniq=(arr,key)=>[...new Set(arr.map(r=>r[key]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'zh-CN',{numeric:true}));
+ // SKIDA and skida are the same supplier for filtering; retain the most readable label.
+ function uniqueSuppliers(arr){
+  const m=new Map();
+  for(const r of arr){
+   const s=str(r.supplier),k=supplierKey(s);
+   if(!k)continue;
+   const old=m.get(k);
+   if(!old||(s===s.toUpperCase()&&old!==old.toUpperCase()))m.set(k,s);
+  }
+  return [...m.values()].sort((a,b)=>a.localeCompare(b,'zh-CN',{numeric:true}));
+ }
+ function setOptions(node,arr,label,foldCase=false){
+  const old=node.value;
+  node.innerHTML='<option value="">'+esc(label)+'</option>'+arr.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('');
+  const next=foldCase?arr.find(x=>supplierKey(x)===supplierKey(old)):arr.includes(old)?old:'';
+  node.value=next||'';
+ }
+ function chosenRows(){return visible.filter(r=>selected.has(r.__porSelectId));}
+ function refreshStats(){
+  const chosen=chosenRows(),picked=chosen.length>0,statRows=picked?chosen:visible;
+  const totals=statRows.reduce((a,r)=>{a[0]+=n(r.ordered);a[1]+=n(r.received);a[2]+=n(r.remaining);return a},[0,0,0]);
+  $('porStats').innerHTML=`<span class="por-scope">${picked?'已选汇总':'当前筛选汇总'}</span><span>下单 <strong>${fmt(totals[0])}</strong></span><span>已入库 <strong>${fmt(totals[1])}</strong></span><span>未交 <strong class="por-red">${fmt(totals[2])}</strong></span>${picked?'<button type="button" class="por-clear-picked" id="porClearPicked">取消勾选</button>':''}<span class="por-muted">${picked?'已勾选 '+chosen.length+' 条 · ':''}当前筛选 ${visible.length} 条明细</span>`;
+  if(picked)$('porClearPicked').onclick=()=>{selected.clear();paintChecks();refreshStats();};
+  const all=$('porSelectAll');
+  if(all){all.checked=visible.length>0&&chosen.length===visible.length;all.indeterminate=chosen.length>0&&chosen.length<visible.length;all.disabled=!visible.length;}
+  const exp=$('porExport');if(exp)exp.textContent=picked?'导出所选 Excel（CSV）':'导出 Excel（CSV）';
+ }
+ function paintChecks(){
+  for(const checkbox of $('porBody').querySelectorAll('.por-row-check')){
+   const picked=selected.has(Number(checkbox.dataset.porId));
+   checkbox.checked=picked;
+   const tr=checkbox.closest('tr');if(tr)tr.classList.toggle('por-selected',picked);
+  }
+ }
+ function renderRows(){
+  $('porBody').innerHTML=visible.length?visible.map(r=>`<tr class="${selected.has(r.__porSelectId)?'por-selected':''}"><td class="por-select-cell"><input class="por-row-check" type="checkbox" data-por-id="${r.__porSelectId}" aria-label="选择采购单 ${esc(r.po)} 货号 ${esc(r.sku)}" ${selected.has(r.__porSelectId)?'checked':''}></td><td>${esc(r.po)}</td><td>${esc(r.supplier)}</td><td>${esc(r.order)}</td><td><b>${esc(r.sku)}</b></td><td>${esc(r.name)}</td><td class="por-num">${fmt(r.ordered)}</td><td class="por-num">${fmt(r.received)}</td><td class="por-num ${r.remaining?'por-red':''}">${fmt(r.remaining)}</td><td class="por-date">${esc(r.delivery)}</td></tr>`).join(''):'<tr><td colspan="10" style="text-align:center;padding:32px">没有符合条件的记录</td></tr>';
+ }
+ function update(){
+  const keyword=str($('porKeyword').value).toLowerCase();
+  const primary=data.filter(r=>!keyword||[r.po,r.supplier,r.order,r.sku,r.name].some(v=>str(v).toLowerCase().includes(keyword)));
+  const su=$('porSupplier'),sk=$('porSku'),po=$('porPo'),st=$('porStatus');
+  setOptions(su,uniqueSuppliers(primary),'全部供应商',true);
+  setOptions(sk,uniq(primary.filter(r=>!su.value||supplierKey(r.supplier)===supplierKey(su.value)),'sku'),'全部货号');
+  setOptions(po,uniq(primary.filter(r=>(!su.value||supplierKey(r.supplier)===supplierKey(su.value))&&(!sk.value||r.sku===sk.value)),'po'),'全部采购单');
+  visible=primary.filter(r=>(!su.value||supplierKey(r.supplier)===supplierKey(su.value))&&(!sk.value||r.sku===sk.value)&&(!po.value||r.po===po.value)&&(st.value!=='pending'||n(r.remaining)>0));
+  // Old selections must never be included after their rows leave the filtered set.
+  const allowed=new Set(visible.map(r=>r.__porSelectId));
+  for(const id of selected)if(!allowed.has(id))selected.delete(id);
+  renderRows();refreshStats();
+ }
+ async function open(){
+  if($('poOutstandingOverlay'))return;
+  data=[];visible=[];selected.clear();
+  if(!$('porStyle')){const s=document.createElement('style');s.id='porStyle';s.textContent=STYLE;document.head.appendChild(s)}
+  const outer=document.createElement('div');outer.id='poOutstandingOverlay';outer.innerHTML=`<div id="poOutstandingBox" aria-label="采购交付汇总"><div class="por-head"><h2>采购交付汇总</h2><div class="por-actions"><button id="porExport" type="button">导出 Excel（CSV）</button></div></div><div class="por-filters"><input class="por-keyword" id="porKeyword" placeholder="搜索货号 / 品名 / 供应商 / 订单号 / 采购单号" aria-label="全局搜索"><select class="por-filter" id="porSupplier" aria-label="供应商筛选"></select><select class="por-filter" id="porSku" aria-label="货号筛选"></select><select class="por-filter" id="porPo" aria-label="采购单筛选"></select><select class="por-filter" id="porStatus" aria-label="交货状态"><option value="pending">仅未交完</option><option value="all">全部记录</option></select><button id="porClear" type="button">清除</button></div><div class="por-stats" id="porStats"></div><div class="por-table-scroll"><table><thead><tr><th class="por-select-th"><input type="checkbox" id="porSelectAll" title="勾选当前筛选结果的全部明细" aria-label="全选当前筛选结果"></th>${H.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody id="porBody"></tbody></table></div><div class="por-foot">只读查询：采购数量减去配件实际入库数量。勾选行后统计所选明细，未勾选时统计当前筛选全部明细。</div></div>`;
+  const page=document.getElementById('page');if(!page)throw new Error('Business page container not found');page.replaceChildren(outer);
+  for(const id of ['porKeyword','porSupplier','porSku','porPo','porStatus'])$(id).addEventListener(id==='porKeyword'?'input':'change',update);
+  $('porClear').onclick=()=>{$('porKeyword').value='';for(const id of ['porSupplier','porSku','porPo'])$(id).value='';$('porStatus').value='pending';selected.clear();update()};
+  $('porSelectAll').addEventListener('change',e=>{for(const r of visible){if(e.target.checked)selected.add(r.__porSelectId);else selected.delete(r.__porSelectId);}paintChecks();refreshStats();});
+  $('porBody').addEventListener('change',e=>{
+   if(!e.target.matches('.por-row-check'))return;
+   const id=Number(e.target.dataset.porId);
+   if(e.target.checked)selected.add(id);else selected.delete(id);
+   const tr=e.target.closest('tr');if(tr)tr.classList.toggle('por-selected',e.target.checked);
+   refreshStats();
+  });
+  $('porExport').onclick=()=>{
+   const bridge=window.baihePurchaseDeliveryBridgeR2;if(!bridge){window.alert('导出接口未加载');return;}
+   const chosen=chosenRows(),items=chosen.length?chosen:visible;
+   bridge.exportCsv(H,items.map(r=>[r.po,r.supplier,r.order,r.sku,r.name,r.ordered,r.received,r.remaining,r.delivery]));
+  };
+  update();$('porKeyword').focus();
+  try {
+    const bridge=window.baihePurchaseDeliveryBridgeR2;
+    if(!bridge||typeof bridge.load!=='function')throw new Error('采购与入库数据接口尚未就绪');
+    const loaded=await bridge.load();
+    // Index is local to a single reload; duplicate SKU/PO rows remain independently selectable.
+    data=(Array.isArray(loaded.items)?loaded.items:[]).map((r,i)=>({...r,__porSelectId:i}));update();
+    const foot=$('poOutstandingBox')?.querySelector('.por-foot');
+    if(foot)foot.textContent='来源：正式采购单 + 配件入库记录；未交 = 采购 - 入库。可勾选多条明细汇总并导出。'+(loaded.unresolved?'另有 '+loaded.unresolved+' 条入库分配未找到准确采购明细，请核对关联信息。':'不包含内部库存与已撤销记录。');
+  } catch(e) {
+    const body=$('porBody');if(body)body.innerHTML='<tr><td colspan="10" style="color:#b42318;padding:22px">采购数据读取失败：'+esc(e&&e.message||e)+'</td></tr>';
+    const stats=$('porStats');if(stats)stats.textContent='无法获取采购记录，请检查本地客户端数据连接。';
+  }
+ }
+ window.baiheaiOpenOutstandingReport=open;
+})();
+
+
+
+
+
+const v32PreviousPermission=permission;
+permission=function(m,a){if(m==='purchaseDeliverySummary')return ['view','print','export'].includes(a)&&v32PreviousPermission('purchaseOrders',a);if(m==='cartonSpecV01')return a==='view';if(/^mc|cost|userManagement|uiSettings/i.test(m))return false;return v32PreviousPermission(m,a)};
+META.cartonSpecV01=['包材规格库（待适配）','当前快照未验证规格字段'];META_EN.cartonSpecV01='Packaging specifications (pending)';
+const v32Carton=SIDEBAR_FLOW_246.find(g=>g.id==='carton');if(v32Carton&&!v32Carton.mods.includes('cartonSpecV01'))v32Carton.mods.push('cartonSpecV01');
+for(let i=SIDEBAR_FLOW_246.length-1;i>=0;i--)if(['messages','system'].includes(SIDEBAR_FLOW_246[i].id))SIDEBAR_FLOW_246.splice(i,1);
+let v32Sequence=0;for(const g of SIDEBAR_FLOW_246)g.no=String(++v32Sequence).padStart(2,'0');
+const v32PreviousRender=render;render=async function(m=module){if(m==='cartonSpecV01'){$('page').innerHTML='<div class="panel" style="padding:24px"><h2>包材规格库 / Packaging Specifications</h2><p>待适配：正式快照尚未确认规格字段及价格排除规则。本页面不显示虚假数据。</p></div>';return;}return v32PreviousRender(m)};
 
 })();
 
