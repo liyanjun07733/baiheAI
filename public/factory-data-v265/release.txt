@@ -1,3 +1,0 @@
-BaiheAI Factory Data Viewer
-Version: V2.6.10 Access Gate
-Publish ID: WEB-20261001065138-59EC02

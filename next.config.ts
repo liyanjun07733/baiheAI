@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
+import { readdirSync } from "node:fs";
 
-const nextConfig: NextConfig = {
-  /* config options here */
-};
+const factoryAsset = /^factory-(?:data-|live-data\.js$|viewer\.html$)/i;
+if (readdirSync("public").some((name) => factoryAsset.test(name))) {
+  throw new Error("Factory exports cannot be deployed under public/");
+}
 
+const nextConfig: NextConfig = {};
 export default nextConfig;

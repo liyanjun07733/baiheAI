@@ -42,3 +42,8 @@ next-env.d.ts
 
 .vercel
 .env*
+
+# Factory exports must never enter the public site.
+/public/factory-data-*
+/public/factory-live-data.js
+/public/factory-viewer.html
